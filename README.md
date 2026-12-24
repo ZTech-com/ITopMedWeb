@@ -6,7 +6,7 @@ Klinikalar uchun boshqaruv tizimi **ITop Med**ning rasmiy sayti. O‘zbekcha `/`
 
 - **Har qanday ekranga mos:** 280 px buklanadigan telefondan 1920 px monitorgacha.
 - **Ma’noli harakat:** bemor yo‘li ro‘yxatdan to‘lovgacha jonli ko‘rsatiladi. Qurilmada harakat o‘chirilgan bo‘lsa, sayt ham tinch turadi.
-- **Halol forma:** so‘rov yetib bormasa, “yuborildi” demaydi.
+- **Oddiy so‘rov:** forma Telegram’da tayyor xabarni ochadi, mijoz faqat yuborishni bosadi.
 
 Next.js 16 · React 19 · TypeScript · Tailwind CSS 4
 
@@ -25,10 +25,10 @@ Serverda: `npm run build`, keyin `npm start` (Node.js 22+). `NEXT_PUBLIC_*` qiym
 Hammasi `.env.example` da izohlangan.
 
 - `NEXT_PUBLIC_SITE_URL` — saytning haqiqiy manzili. SEO havolalari shundan yasaladi.
-- `NEXT_PUBLIC_TELEGRAM_URL`, `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_EMAIL` — bo‘sh qolsa, saytda ko‘rinmaydi.
-- `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, `DEMO_REQUEST_API_URL` yoki email — demo so‘rovlari boradigan joy. Sozlanmasa, forma mijozga xatolik ko‘rsatadi.
+- `NEXT_PUBLIC_TELEGRAM_URL` — demo so‘rovlari ochiladigan suhbat, bo‘sh qolsa @ITopSolutions.
+- `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_EMAIL` — bo‘sh qolsa, saytda ko‘rinmaydi.
 
-So‘rovlar cheklovi (bitta IP dan 10 daqiqada 5 ta) xotirada saqlanadi. Sayt bir nechta serverda ishlasa, har biri alohida sanaydi. IP `x-real-ip` yoki `x-forwarded-for` dan olinadi, shuning uchun sayt oldida ishonchli proxy (nginx) turishi kerak.
+Forma serverga hech narsa yubormaydi: Telegram’da tayyor xabarni ochadi, mijoz uni o‘zi yuboradi.
 
 ## Nimani qayerda o‘zgartirish
 

@@ -1,7 +1,7 @@
 /**
  * Browser check of the running site: npm run build && npm start, then npm run check [-- http://localhost:3000]
  * Covers both languages: layout widths, length, type sizes, links, the patient's path, roles, menu, form, FAQ, console errors, accessibility (axe).
- * The form request is answered inside the browser, so nothing is sent to anyone.
+ * Opening Telegram is recorded instead of done, so nothing is sent to anyone.
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -134,15 +134,11 @@ const behaviour = async (path) => {
   await faq.nth(2).locator("summary").click();
   ok(`${path}: one answer open at a time`, (await page.locator("#savollar details[open]").count()) === 1);
 
-  let sent = null;
-  let answer = { status: 200, json: { ok: true } };
-  await page.route("**/api/demo", (r) => {
-    sent = r.request().postDataJSON();
-    return r.fulfill(answer);
-  });
+  await page.evaluate(() => (window.open = (url) => ((window.opened = url), null)));
+  const opened = () => page.evaluate(() => window.opened ?? null);
   const form = page.locator("#demo form");
   await form.locator("button[type=submit]").click();
-  ok(`${path}: empty form shows four errors`, (await form.locator('[aria-invalid="true"]').count()) === 4 && sent === null);
+  ok(`${path}: empty form shows four errors`, (await form.locator('[aria-invalid="true"]').count()) === 4 && (await opened()) === null);
   ok(`${path}: focus on the first error`, await form.locator('[name="name"]').evaluate((e) => e === document.activeElement));
   await page.locator('[data-plan="pro"]:visible').click();
   await form.locator('[name="name"]').fill("Sinov");
@@ -151,7 +147,7 @@ const behaviour = async (path) => {
   const phone = form.locator('[name="phone"]');
   await phone.pressSequentially("90123");
   await form.locator("button[type=submit]").click();
-  ok(`${path}: short phone refused`, (await phone.getAttribute("aria-invalid")) === "true" && sent === null);
+  ok(`${path}: short phone refused`, (await phone.getAttribute("aria-invalid")) === "true" && (await opened()) === null);
   await phone.fill("");
   await phone.pressSequentially("901234567");
   ok(`${path}: phone mask, typed`, (await phone.inputValue()) === "+998 90 123 45 67", await phone.inputValue());
@@ -162,16 +158,17 @@ const behaviour = async (path) => {
   ok(`${path}: phone can be erased`, (await phone.inputValue()) === "", await phone.inputValue());
   await phone.pressSequentially("+998901234567");
   ok(`${path}: phone mask, typed with +998`, (await phone.inputValue()) === "+998 90 123 45 67", await phone.inputValue());
-  for (const [status, error] of [[503, "unavailable"], [429, "rate"], [502, "failed"]]) {
-    answer = { status, json: { error } };
-    await form.locator("button[type=submit]").click();
-    await form.locator('[role="alert"] p').first().waitFor();
-    ok(`${path}: ${error} is shown as an error`, (await form.count()) === 1);
-  }
-  answer = { status: 200, json: { ok: true } };
   await form.locator("button[type=submit]").click();
   await page.locator('#demo [role="status"]').waitFor();
-  ok(`${path}: thank-you after a real yes`, sent?.plan === "pro" && sent?.type === "dental");
+  const chat = new URL(await opened());
+  const text = chat.searchParams.get("text");
+  ok(`${path}: Telegram opens at the right chat`, chat.origin + chat.pathname === "https://t.me/ITopSolutions", chat.href);
+  ok(`${path}: the message holds everything`, ["Sinov", "+998 90 123 45 67", "Sinov klinika", "Pro"].every((x) => text.includes(x)) && text.split("\n").length === 7, text);
+  ok(`${path}: the button opens the same message`, (await page.locator('#demo a[target="_blank"]').getAttribute("href")) === chat.href.replaceAll("+", "%20") || new URL(await page.locator('#demo a[target="_blank"]').getAttribute("href")).searchParams.get("text") === text);
+  await page.locator('#demo [role="status"] button').last().click();
+  ok(`${path}: going back keeps what was typed`, (await form.locator('[name="name"]').inputValue()) === "Sinov" && (await form.locator('[name="type"]').inputValue()) === "dental");
+  const box = await open(path, 360).then(async (p) => { await p.locator('[data-plan="pro"]:visible').click(); const r = await p.locator("#demo").evaluate((e) => e.getBoundingClientRect().right <= innerWidth - 8 && e.scrollWidth <= e.clientWidth); await p.context().close(); return r; });
+  ok(`${path}: the form fits a small phone`, box, "");
   await page.context().close();
 
   const m = await open(path, 390);

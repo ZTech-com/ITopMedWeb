@@ -1,32 +1,31 @@
 "use client";
 
-import { CircleAlert, CircleCheck, LoaderCircle, X } from "lucide-react";
+import { CircleCheck, Send, X } from "lucide-react";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import type { Dict, Locale } from "@/content";
-import { CLINIC_TYPES, formatPhone, parseLead, phoneDigits, PLAN_IDS, type LeadField, type PlanId } from "@/lib/lead";
+import type { Dict } from "@/content";
+import { CLINIC_TYPES, formatPhone, parseLead, phoneDigits, PLAN_IDS, type Lead, type LeadField, type PlanId } from "@/lib/lead";
 
 interface Props {
-  locale: Locale;
   t: Dict["form"];
   planNames: Record<string, string>;
   privacyHref: string;
-  contacts: { href: string; label: string }[];
+  /** The chat that receives requests: https://t.me/name */
+  telegram: string;
 }
-type Failure = "unavailable" | "rate" | "failed";
 const FIELDS: LeadField[] = ["name", "phone", "clinic", "type"];
 
-export function DemoForm({ locale, t, planNames, privacyHref, contacts }: Props) {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  const [failure, setFailure] = useState<Failure | null>(null);
+export function DemoForm({ t, planNames, privacyHref, telegram }: Props) {
+  const [message, setMessage] = useState<string | null>(null);
+  /** What was typed, so that going back to the form loses nothing. */
+  const [typed, setTyped] = useState<Lead | null>(null);
+  const [copied, setCopied] = useState(false);
   const [invalid, setInvalid] = useState<LeadField[]>([]);
   const [plan, setPlan] = useState<PlanId | null>(null);
   const [phone, setPhone] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLDivElement>(null);
-  const shownAt = useRef(0);
 
   useEffect(() => {
-    shownAt.current = performance.now();
     // Price cards are plain links to #demo; the one that was pressed names its plan.
     const pick = (e: MouseEvent) => {
       const id = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-plan]")?.dataset.plan : undefined;
@@ -38,8 +37,8 @@ export function DemoForm({ locale, t, planNames, privacyHref, contacts }: Props)
   }, []);
 
   useEffect(() => {
-    if (status === "sent") done.current?.focus();
-  }, [status]);
+    if (message) done.current?.focus();
+  }, [message]);
 
   const onPhone = (e: ChangeEvent<HTMLInputElement>) => {
     const el = e.target;
@@ -69,50 +68,53 @@ export function DemoForm({ locale, t, planNames, privacyHref, contacts }: Props)
     if (first) form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
   };
 
-  async function submit(e: FormEvent<HTMLFormElement>) {
+  const chat = (text: string) => `${telegram}?text=${encodeURIComponent(text)}`;
+
+  /** Nothing goes through our server: Telegram opens with the message written, and the visitor sends it. */
+  function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "sending") return;
-    const values = Object.fromEntries(new FormData(e.currentTarget));
-    const checked = parseLead(values);
-    setFailure(null);
-    if (!checked.lead) return show(checked.invalid);
+    const { lead, invalid: wrong } = parseLead({ ...Object.fromEntries(new FormData(e.currentTarget)), plan });
+    if (!lead) return show(wrong);
     setInvalid([]);
-    setStatus("sending");
-    try {
-      const r = await fetch("/api/demo", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...values, plan, locale, elapsed: Math.round(performance.now() - shownAt.current) }),
-        signal: AbortSignal.timeout(20_000),
-      });
-      const body = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: LeadField[] };
-      if (r.ok && body.ok) return setStatus("sent");
-      setStatus("idle");
-      if (body.error === "invalid" && body.fields) return show(body.fields);
-      setFailure(body.error === "rate" || body.error === "unavailable" ? body.error : "failed");
-    } catch {
-      setStatus("idle");
-      setFailure("failed");
-    }
+    const m = t.message;
+    const text = [
+      m.hello,
+      "",
+      `👤 ${m.name}: ${lead.name}`,
+      `📞 ${m.phone}: ${lead.phone}`,
+      `🏥 ${m.clinic}: ${lead.clinic}`,
+      `🩺 ${m.type}: ${t.types[lead.type]}`,
+      ...(lead.plan ? [`⭐ ${m.plan}: ${planNames[lead.plan]}`] : []),
+    ].join("\n");
+    window.open(chat(text), "_blank", "noopener");
+    setCopied(false);
+    setTyped(lead);
+    setMessage(text);
   }
 
-  if (status === "sent")
+  if (message)
     return (
-      <div ref={done} tabIndex={-1} role="status" className="py-6 outline-none">
+      <div ref={done} tabIndex={-1} role="status" className="outline-none">
         <CircleCheck aria-hidden className="size-12 text-done" />
-        <p className="mt-5 text-title">{t.success}</p>
-        <button
-          type="button"
-          className="btn btn-outline mt-8"
-          onClick={() => {
-            setPhone("");
-            setPlan(null);
-            shownAt.current = performance.now();
-            setStatus("idle");
-          }}
-        >
-          {t.again}
-        </button>
+        <p className="mt-5 text-title">{t.done}</p>
+        <p className="mt-2 text-muted">{t.doneText}</p>
+        <p className="mt-6 rounded-panel rounded-bl-md bg-sky p-4 text-sm break-words whitespace-pre-line">{message}</p>
+        <a href={chat(message)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6 min-h-13 w-full">
+          <Send aria-hidden className="size-5" />
+          {t.open}
+        </a>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <button type="button" className="btn btn-outline px-3" onClick={() => navigator.clipboard?.writeText(message).then(() => setCopied(true), () => {})}>
+            {copied ? t.copied : t.copy}
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline px-3"
+            onClick={() => setMessage(null)}
+          >
+            {t.again}
+          </button>
+        </div>
       </div>
     );
 
@@ -154,7 +156,7 @@ export function DemoForm({ locale, t, planNames, privacyHref, contacts }: Props)
       <div className="mt-5 space-y-4">
         <div>
           {label("name")}
-          <input {...props("name")} type="text" autoComplete="name" maxLength={80} onChange={() => clear("name")} />
+          <input {...props("name")} type="text" autoComplete="name" defaultValue={typed?.name} maxLength={80} onChange={() => clear("name")} />
           {error("name")}
         </div>
         <div>
@@ -164,12 +166,12 @@ export function DemoForm({ locale, t, planNames, privacyHref, contacts }: Props)
         </div>
         <div>
           {label("clinic")}
-          <input {...props("clinic")} type="text" autoComplete="organization" maxLength={120} onChange={() => clear("clinic")} />
+          <input {...props("clinic")} type="text" autoComplete="organization" defaultValue={typed?.clinic} maxLength={120} onChange={() => clear("clinic")} />
           {error("clinic")}
         </div>
         <div>
           {label("type")}
-          <select {...props("type")} defaultValue="" onChange={() => clear("type")}>
+          <select {...props("type")} defaultValue={typed?.type ?? ""} onChange={() => clear("type")}>
             <option value="" disabled>
               {t.typePlaceholder}
             </option>
@@ -181,37 +183,10 @@ export function DemoForm({ locale, t, planNames, privacyHref, contacts }: Props)
           </select>
           {error("type")}
         </div>
-        {/* Only robots see and fill this one. */}
-        <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-label="website" />
-        </div>
       </div>
-      <div role="alert">
-        {failure && (
-          <div className="mt-5 flex gap-3 rounded-control bg-[#fef3f2] p-4 text-sm">
-            <CircleAlert aria-hidden className="mt-0.5 size-5 shrink-0 text-alert" />
-            <div>
-              <p className="font-medium">{t.errors[failure]}</p>
-              {contacts.length > 0 && (
-                <p className="mt-1">
-                  {t.errors.contact}{" "}
-                  {contacts.map((c, i) => (
-                    <span key={c.href}>
-                      {i > 0 && ", "}
-                      <a href={c.href} className="font-bold text-blue underline underline-offset-4">
-                        {c.label}
-                      </a>
-                    </span>
-                  ))}
-                </p>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-      <button type="submit" aria-disabled={status === "sending"} className="btn btn-primary mt-6 min-h-13 w-full aria-disabled:opacity-80">
-        {status === "sending" && <LoaderCircle aria-hidden className="size-5 animate-spin" />}
-        {status === "sending" ? t.sending : t.submit}
+      <button type="submit" className="btn btn-primary mt-6 px-3 min-h-13 w-full">
+        <Send aria-hidden className="size-5" />
+        {t.submit}
       </button>
       <p className="mt-4 text-sm text-muted">
         {t.privacy}{" "}
