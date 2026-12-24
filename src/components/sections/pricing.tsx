@@ -3,6 +3,8 @@ import type { Dict } from "@/content";
 import { nth } from "@/lib/nth";
 
 const money = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0");
+/** A thirtieth of the month, rounded up to a hundred so it never promises less than it costs. */
+const daily = (month: number) => Math.ceil(month / 30 / 100) * 100;
 const MAIN = "pro";
 
 export function Pricing({ t }: { t: Dict }) {
@@ -28,6 +30,7 @@ export function Pricing({ t }: { t: Dict }) {
                   <p className={`mt-1.5 lg:min-h-14 ${soft}`}>{plan.audience}</p>
                   <p className="mt-5 text-role whitespace-nowrap">{money(plan.price)}</p>
                   <p className="mt-1 font-semibold">{p.perMonth}</p>
+                  <p className={`mt-4 w-fit rounded-control px-3 py-1.5 text-sm font-semibold ${main ? "bg-white/12 text-[#7fe0b3]" : "bg-mint text-done"}`}>{p.perDay.replace("{sum}", money(daily(plan.price)))}</p>
                   <dl className={`mt-6 divide-y border-y text-sm ${main ? "divide-white/20 border-white/20" : "divide-line border-line"}`}>
                     {[
                       [p.limit, plan.limit],

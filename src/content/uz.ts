@@ -528,6 +528,7 @@ export const uz = {
     text: "Klinikangiz hajmiga mosini tanlang. Ikkilansangiz, demoda birga aniqlaymiz.",
     currency: "so‘m",
     perMonth: "so‘m / oy",
+    perDay: "Kuniga taxminan {sum}\u00a0so‘m",
     popular: "Tavsiya qilamiz",
     setup: "Sozlash",
     limit: "Hajmi",

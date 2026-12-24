@@ -125,6 +125,8 @@ const behaviour = async (path) => {
     await page.locator("#yol ol button").nth(i).click();
     ok(`${path}: step ${i + 1} opens`, (await page.locator("#yol .role-text:not(.invisible)").count()) === 1 && (await page.locator('#yol [aria-current="step"]').textContent()).startsWith(String(i + 1)));
   }
+  const days = await page.locator("#narxlar").innerText();
+  ok(`${path}: price per day`, ["13 000", "19 700", "43 000"].every((x) => days.replace(/\u00a0/g, " ").includes(x)));
   const stock = page.getByRole("switch").last();
   await stock.click();
   ok(`${path}: a module can be switched on`, (await stock.getAttribute("aria-checked")) === "true");
