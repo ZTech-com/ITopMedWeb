@@ -1,0 +1,18 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Ichki eskizlar va eski rasmlar: faqat shu kompyuterda
+.claude/
+design-references/
+docs/design/old-screens/
+docs/design/wireframes/
+docs/design/DESIGN_AUDIT.md
+docs/design/DESIGN_RESEARCH.md
+docs/design/IMPLEMENTATION_PLAN.md
+docs/design/WIREFRAMES.md

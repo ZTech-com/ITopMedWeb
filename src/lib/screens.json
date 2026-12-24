@@ -1,0 +1,12 @@
+{
+  "owner": [2534, 1440],
+  "doctor": [2534, 1440],
+  "reception": [2534, 1440],
+  "cashier": [2534, 1440],
+  "owner-phone": [754, 1400],
+  "doctor-phone": [754, 1400],
+  "reception-phone": [754, 1400],
+  "cashier-phone": [754, 1400],
+  "owner-home": [2214, 1400],
+  "owner-home-phone": [754, 1400]
+}
