@@ -552,6 +552,7 @@ export const uz = {
       title: "Dastlabki sozlash xizmati",
       text: "Bir marta to‘lanadi. Klinikangiz tayyor dastur bilan ish boshlaydi.",
       items: ["Dasturni o‘rnatish va sozlash", "Ma’lumotlarni ko‘chirish", "Xodimlarni o‘qitish"],
+      gift: "1 ta chek printeri ham qo‘shib beriladi",
     },
     extras: {
       bot: { name: "Telegram bot", text: "Eslatmalar bemorning Telegram’iga boradi." },
@@ -569,7 +570,7 @@ export const uz = {
       { q: "Mavjud bemorlar ro‘yxatini ko‘chirsa bo‘ladimi?", a: "Ha, ma’lumotlarni ko‘chirish dastlabki sozlash xizmatiga kiradi. Nimalarni ko‘chirish mumkinligi ular qayerda va qaysi formatda saqlanayotganiga bog‘liq, buni oldindan ko‘rib chiqib aytamiz." },
       { q: "Daftar va Excel bilan ham ishlayapmiz. Dastur nega kerak?", a: "Daftar band vaqtga ikkinchi bemor yozilganini aytmaydi, Excel esa kassada hozir qancha pul bo‘lishi kerakligini o‘zi ko‘rsatmaydi. ITop Med’da bular ish davomida ko‘rinadi va ma’lumot bir marta kiritiladi." },
       { q: "Qaysi klinikalar uchun mos?", a: "Xususiy kabinet, laboratoriya, diagnostika markazi, stomatologiya va ko‘p tarmoqli klinikalar uchun." },
-      { q: "Jami qancha to‘layman?", a: "Universal tarifi oyiga 290\u00a0000\u00a0so‘m, shartnoma 12 oyga tuziladi. Dastlabki sozlash bir marta to‘lanadi: 300\u00a0$. Telegram bot va rahbar ilovasi ixtiyoriy, har biri 3\u00a0000\u00a0000\u00a0so‘m. Start va Premium tariflari hozircha mavjud emas." },
+      { q: "Jami qancha to‘layman?", a: "Universal tarifi oyiga 290\u00a0000\u00a0so‘m, shartnoma 12 oyga tuziladi. Dastlabki sozlash bir marta to‘lanadi: 300\u00a0$, bunga 1 ta chek printeri ham kiradi. Telegram bot va rahbar ilovasi ixtiyoriy, har biri 3\u00a0000\u00a0000\u00a0so‘m. Start va Premium tariflari hozircha mavjud emas." },
       { q: "Bu klinikam uchun qimmat emasmi?", a: "Universal kuniga taxminan 9\u00a0700\u00a0so‘mga tushadi. Uni klinikangizda bir oyda undirilmay qolgan qarzlar va kassadagi farq bilan solishtirib ko‘ring. Foydasi ko‘rinmasa, demoda buni ochiq aytamiz." },
       { q: "Avval o‘ylab ko‘rsam bo‘ladimi?", a: "Albatta. Demo sizni hech narsaga majburlamaydi. Uni kassir yoki shifokoringiz bilan birga ko‘ring, savollaringizni bering va keyin qaror qiling." },
     ],

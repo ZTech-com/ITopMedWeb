@@ -1,4 +1,4 @@
-import { Check, Cloud, CalendarCheck, Handshake, Headset, Lock, ShieldCheck } from "lucide-react";
+import { Check, Cloud, CalendarCheck, Handshake, Headset, Lock, Printer, ShieldCheck } from "lucide-react";
 import type { Dict } from "@/content";
 import { OPEN_PLAN } from "@/lib/lead";
 import { nth } from "@/lib/nth";
@@ -95,6 +95,10 @@ export function Pricing({ t }: { t: Dict }) {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 flex items-center gap-3 rounded-control bg-mint px-4 py-3 font-bold text-done">
+              <Printer aria-hidden className="size-5.5 shrink-0" />
+              {p.setup.gift}
+            </p>
             <ul className="mt-6 grid grow content-center gap-x-5 gap-y-3 border-t border-line pt-5 font-semibold max-lg:text-sm sm:max-lg:grid-cols-2">
               {p.promises.map((x, i) => {
                 const Icon = PROMISES[i]!;
