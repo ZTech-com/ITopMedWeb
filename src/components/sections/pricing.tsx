@@ -1,16 +1,19 @@
 import { Check, Cloud, CalendarCheck, Handshake, Headset, Send, ShieldCheck, Smartphone } from "lucide-react";
 import type { Dict } from "@/content";
+import type { PlanId } from "@/lib/lead";
 import { nth } from "@/lib/nth";
 import { EXTRA_UZS, money, SETUP_USD } from "@/lib/prices";
 import { PlanChooser } from "../plan-chooser";
 
 /** A thirtieth of the month, rounded up to a hundred so it never promises less than it costs. */
 const daily = (month: number) => Math.ceil(month / 30 / 100) * 100;
-const MAIN = "business";
+const MAIN: PlanId = "universal";
 const PROMISES = [Cloud, ShieldCheck, Headset, CalendarCheck, Handshake];
 
 export function Pricing({ t }: { t: Dict }) {
   const p = t.pricing;
+  /** What the main plan costs above the first one, a day. */
+  const step = daily(p.plans[1]!.price - p.plans[0]!.price);
   return (
     <section id="narxlar" className="section-y bg-ground">
       <div className="wrap">
@@ -20,10 +23,11 @@ export function Pricing({ t }: { t: Dict }) {
         </div>
         <ul data-show="" className="mt-12 grid items-stretch gap-5 lg:mt-18 lg:grid-cols-3">
           {p.plans.map((plan, n) => {
-            const main = plan.id === MAIN;
+            const id = plan.id as PlanId;
+            const main = id === MAIN;
             const soft = main ? "text-on-navy" : "text-muted";
             return (
-              <li key={plan.id} className={`rise grid ${main ? "lg:-my-5" : ""}`} style={nth(n)}>
+              <li key={plan.id} className={`rise grid ${main ? "max-lg:order-first lg:-my-5" : ""}`} style={nth(n)}>
                 <div className={`lift flex flex-col rounded-panel p-6 sm:p-8 ${main ? "on-navy navy-light text-white shadow-screen lg:py-13" : "bg-white shadow-paper"}`}>
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-title">{plan.name}</h3>
@@ -33,6 +37,7 @@ export function Pricing({ t }: { t: Dict }) {
                   <p className="mt-5 text-role whitespace-nowrap">{money(plan.price)}</p>
                   <p className="mt-1 font-semibold">{p.perMonth}</p>
                   <p className={`mt-4 w-fit rounded-control px-3 py-1.5 text-sm font-semibold ${main ? "bg-white/12 text-[#7fe0b3]" : "bg-mint text-done"}`}>{p.perDay.replace("{sum}", money(daily(plan.price)))}</p>
+                  <p className="mt-3 text-sm font-semibold">{p.gain[id].replace("{step}", money(step)).replace("{app}", money(EXTRA_UZS))}</p>
                   <dl className={`mt-6 border-y text-sm ${main ? "border-white/20" : "border-line"}`}>
                     <div className="flex flex-wrap justify-between gap-x-4 py-3">
                       <dt className={soft}>{p.year}</dt>
@@ -50,8 +55,8 @@ export function Pricing({ t }: { t: Dict }) {
                       </li>
                     ))}
                   </ul>
-                  <a href="#demo" data-plan={plan.id} aria-label={`${t.common.demo}: ${plan.name}`} className={`btn mt-auto w-full ${main ? "btn-white" : "btn-outline"}`}>
-                    {t.common.demo}
+                  <a href="#demo" data-plan={plan.id} className={`btn mt-auto w-full ${main ? "btn-white" : "btn-outline"}`}>
+                    {p.choose[id]}
                   </a>
                 </div>
               </li>

@@ -127,18 +127,18 @@ const behaviour = async (path) => {
     ok(`${path}: step ${i + 1} opens`, (await page.locator("#yol .role-text:not(.invisible)").count()) === 1 && (await page.locator('#yol [aria-current="step"]').textContent()).startsWith(String(i + 1)));
   }
   const days = await page.locator("#narxlar").innerText();
-  ok(`${path}: price per day`, ["6 700", "8 300", "10 000"].every((x) => days.replace(/\u00a0/g, " ").includes(x)));
+  ok(`${path}: price per day`, ["6 400", "9 700", "13 000", "3 400"].every((x) => days.replace(/\u00a0/g, " ").includes(x)));
   const pick = page.locator("#tanlov");
   const picked = async () => (await pick.locator("output").innerText()).replace(/\u00a0/g, " ");
-  ok(`${path}: nothing marked means Start`, (await picked()).includes("199 000"));
+  ok(`${path}: nothing marked means Start`, (await picked()).includes("190 000"));
   await pick.getByRole("checkbox").nth(0).check();
-  ok(`${path}: a laboratory means Business`, (await picked()).includes("249 000"));
+  ok(`${path}: a laboratory means Universal`, (await picked()).includes("290 000"));
   await pick.getByRole("checkbox").nth(4).check();
-  ok(`${path}: the bot is added once`, /249 000[\s\S]*300 \$ \+ 3 000 000/.test(await picked()), await picked());
+  ok(`${path}: the bot is added once`, /290 000[\s\S]*300 \$ \+ 3 000 000/.test(await picked()), await picked());
   await pick.locator("[data-plan]").click();
-  ok(`${path}: the choice reaches the form`, /Business \+ Telegram/.test(await page.locator("#demo").innerText()));
+  ok(`${path}: the choice reaches the form`, /Universal \+ Telegram/.test(await page.locator("#demo").innerText()));
   await pick.getByRole("checkbox").nth(3).check();
-  ok(`${path}: the director's app means Premium`, (await picked()).includes("299 000"));
+  ok(`${path}: the director's app means Premium`, (await picked()).includes("390 000"));
   const stock = page.getByRole("switch").last();
   await stock.click();
   ok(`${path}: a module can be switched on`, (await stock.getAttribute("aria-checked")) === "true");
@@ -154,7 +154,7 @@ const behaviour = async (path) => {
   await form.locator("button[type=submit]").click();
   ok(`${path}: empty form shows four errors`, (await form.locator('[aria-invalid="true"]').count()) === 4 && (await opened()) === null);
   ok(`${path}: focus on the first error`, await form.locator('[name="name"]').evaluate((e) => e === document.activeElement));
-  await page.locator('#narxlar li [data-plan="business"]').click();
+  await page.locator('#narxlar li [data-plan="universal"]').click();
   await form.locator('[name="name"]').fill("Sinov");
   await form.locator('[name="clinic"]').fill("Sinov klinika");
   await form.locator('[name="type"]').selectOption("dental");
@@ -177,11 +177,11 @@ const behaviour = async (path) => {
   const chat = new URL(await opened());
   const text = chat.searchParams.get("text");
   ok(`${path}: Telegram opens at the right chat`, chat.origin + chat.pathname === "https://t.me/ITopSolutions", chat.href);
-  ok(`${path}: the message holds everything`, ["Sinov", "+998 90 123 45 67", "Sinov klinika", "Business"].every((x) => text.includes(x)) && text.split("\n").length === 7, text);
+  ok(`${path}: the message holds everything`, ["Sinov", "+998 90 123 45 67", "Sinov klinika", "Universal"].every((x) => text.includes(x)) && text.split("\n").length === 7, text);
   ok(`${path}: the button opens the same message`, (await page.locator('#demo a[target="_blank"]').getAttribute("href")) === chat.href.replaceAll("+", "%20") || new URL(await page.locator('#demo a[target="_blank"]').getAttribute("href")).searchParams.get("text") === text);
   await page.locator('#demo [role="status"] button').last().click();
   ok(`${path}: going back keeps what was typed`, (await form.locator('[name="name"]').inputValue()) === "Sinov" && (await form.locator('[name="type"]').inputValue()) === "dental");
-  const box = await open(path, 360).then(async (p) => { await p.locator('#narxlar li [data-plan="business"]').click(); const r = await p.locator("#demo").evaluate((e) => e.getBoundingClientRect().right <= innerWidth - 8 && e.scrollWidth <= e.clientWidth); await p.context().close(); return r; });
+  const box = await open(path, 360).then(async (p) => { await p.locator('#narxlar li [data-plan="universal"]').click(); const r = await p.locator("#demo").evaluate((e) => e.getBoundingClientRect().right <= innerWidth - 8 && e.scrollWidth <= e.clientWidth); await p.context().close(); return r; });
   ok(`${path}: the form fits a small phone`, box, "");
   await page.context().close();
 

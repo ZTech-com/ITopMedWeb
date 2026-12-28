@@ -9,7 +9,7 @@ type Need = keyof Dict["pricing"]["chooser"]["needs"];
 const NEEDS: Need[] = ["lab", "money", "ward", "app", "bot"];
 
 /** The smallest plan that covers the needs. The director's app is part of Premium, which costs less than buying it apart. */
-const planFor = (needs: Need[]): PlanId => (needs.includes("ward") || needs.includes("app") ? "premium" : needs.includes("lab") || needs.includes("money") ? "business" : "start");
+const planFor = (needs: Need[]): PlanId => (needs.includes("ward") || needs.includes("app") ? "premium" : needs.includes("lab") || needs.includes("money") ? "universal" : "start");
 
 export function PlanChooser({ t }: { t: Dict["pricing"] }) {
   const c = t.chooser;
