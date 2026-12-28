@@ -4,7 +4,7 @@ Qiymatlar `src/app/globals.css` boshida.
 
 | Narsa | Qoida |
 |---|---|
-| `navy` #0A2145 | Matn, to‘q bo‘limlar, Pro tarifi |
+| `navy` #0A2145 | Matn, to‘q bo‘limlar, Business tarifi |
 | `blue` #1D56DC | Bosiladigan narsa va asosiy urg‘u |
 | `leaf`, `done`, `mint` | Bajarildi, to‘landi, me’yorda |
 | `amber`, `sand` | E’tibor talab qiladi |

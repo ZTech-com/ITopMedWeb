@@ -21,6 +21,8 @@ export function DemoForm({ t, planNames, privacyHref, telegram }: Props) {
   const [copied, setCopied] = useState(false);
   const [invalid, setInvalid] = useState<LeadField[]>([]);
   const [plan, setPlan] = useState<PlanId | null>(null);
+  /** An extra service picked together with the plan, by its name. */
+  const [extra, setExtra] = useState("");
   const [phone, setPhone] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLDivElement>(null);
@@ -28,9 +30,11 @@ export function DemoForm({ t, planNames, privacyHref, telegram }: Props) {
   useEffect(() => {
     // Price cards are plain links to #demo; the one that was pressed names its plan.
     const pick = (e: MouseEvent) => {
-      const id = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-plan]")?.dataset.plan : undefined;
-      const known = PLAN_IDS.find((p) => p === id);
-      if (known) setPlan(known);
+      const data = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-plan]")?.dataset : undefined;
+      const known = PLAN_IDS.find((p) => p === data?.plan);
+      if (!known) return;
+      setPlan(known);
+      setExtra(data?.extra ?? "");
     };
     document.addEventListener("click", pick);
     return () => document.removeEventListener("click", pick);
@@ -85,6 +89,7 @@ export function DemoForm({ t, planNames, privacyHref, telegram }: Props) {
       `🏥 ${m.clinic}: ${lead.clinic}`,
       `🩺 ${m.type}: ${t.types[lead.type]}`,
       ...(lead.plan ? [`⭐ ${m.plan}: ${planNames[lead.plan]}`] : []),
+      ...(lead.plan && extra ? [`➕ ${m.extra}: ${extra}`] : []),
     ].join("\n");
     window.open(chat(text), "_blank", "noopener");
     setCopied(false);
@@ -146,7 +151,7 @@ export function DemoForm({ t, planNames, privacyHref, telegram }: Props) {
       {plan && (
         <p className="mt-4 flex items-center gap-2 rounded-control bg-sky pl-3.5 text-sm">
           <span className="mr-auto">
-            {t.plan} <strong>{planNames[plan]}</strong>
+            {t.plan} <strong>{[planNames[plan], extra].filter(Boolean).join(" + ")}</strong>
           </span>
           <button type="button" aria-label={t.planClear} onClick={() => setPlan(null)} className="grid size-11 place-items-center rounded-control text-muted hover:text-navy">
             <X aria-hidden className="size-4.5" />

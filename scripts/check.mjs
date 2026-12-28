@@ -35,7 +35,8 @@ const layout = async (path, width) => {
     const vw = document.documentElement.clientWidth;
     const small = [...document.querySelectorAll("button, .btn, input:not([name=website]), select, summary")]
       .filter((e) => e.checkVisibility())
-      .filter((e) => e.getBoundingClientRect().height < 43.5)
+      // A checkbox is pressed by its whole label.
+      .filter((e) => (e.closest("label") ?? e).getBoundingClientRect().height < 43.5)
       .map((e) => e.textContent.trim() || e.name);
     const cut = [...document.querySelectorAll("h1,h2,h3,p,li,a,button,dd,dt,td,th")].filter((e) => e.checkVisibility() && !e.closest(".sr-only") && !e.querySelector(":scope > [aria-hidden].absolute") && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline" && !e.querySelector("img,svg")).map((e) => e.textContent.trim().slice(0, 50));
     const sizes = new Set([...document.querySelectorAll("body *")].filter((e) => !e.closest("[data-logo]") && e.checkVisibility() && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())).map((e) => getComputedStyle(e).fontSize));
@@ -47,7 +48,7 @@ const layout = async (path, width) => {
   ok(`${path} ${width}px: at most 8 type sizes`, r.sizes.length <= 8, r.sizes.join());
   // First view (computer and phone; only the phone on a narrow window) and the chosen role.
   ok(`${path} ${width}px: at most three pictures of the program at a time`, r.shots === (path === "/" || path === "/ru" ? (width < 640 ? 2 : 3) : 0), String(r.shots));
-  if (width === 1440 || width === 390) ok(`${path} ${width}px: page length`, r.screens <= (width === 390 ? 24 : 15), r.screens.toFixed(1));
+  if (width === 1440 || width === 390) ok(`${path} ${width}px: page length`, r.screens <= (width === 390 ? 27 : 16), r.screens.toFixed(1));
   ok(`${path} ${width}px: clean console`, !page.problems.length, page.problems.join(" | "));
   await page.context().close();
 };
@@ -126,7 +127,18 @@ const behaviour = async (path) => {
     ok(`${path}: step ${i + 1} opens`, (await page.locator("#yol .role-text:not(.invisible)").count()) === 1 && (await page.locator('#yol [aria-current="step"]').textContent()).startsWith(String(i + 1)));
   }
   const days = await page.locator("#narxlar").innerText();
-  ok(`${path}: price per day`, ["13 000", "19 700", "43 000"].every((x) => days.replace(/\u00a0/g, " ").includes(x)));
+  ok(`${path}: price per day`, ["6 700", "8 300", "10 000"].every((x) => days.replace(/\u00a0/g, " ").includes(x)));
+  const pick = page.locator("#tanlov");
+  const picked = async () => (await pick.locator("output").innerText()).replace(/\u00a0/g, " ");
+  ok(`${path}: nothing marked means Start`, (await picked()).includes("199 000"));
+  await pick.getByRole("checkbox").nth(0).check();
+  ok(`${path}: a laboratory means Business`, (await picked()).includes("249 000"));
+  await pick.getByRole("checkbox").nth(4).check();
+  ok(`${path}: the bot is added once`, /249 000[\s\S]*300 \$ \+ 3 000 000/.test(await picked()), await picked());
+  await pick.locator("[data-plan]").click();
+  ok(`${path}: the choice reaches the form`, /Business \+ Telegram/.test(await page.locator("#demo").innerText()));
+  await pick.getByRole("checkbox").nth(3).check();
+  ok(`${path}: the director's app means Premium`, (await picked()).includes("299 000"));
   const stock = page.getByRole("switch").last();
   await stock.click();
   ok(`${path}: a module can be switched on`, (await stock.getAttribute("aria-checked")) === "true");
@@ -142,7 +154,7 @@ const behaviour = async (path) => {
   await form.locator("button[type=submit]").click();
   ok(`${path}: empty form shows four errors`, (await form.locator('[aria-invalid="true"]').count()) === 4 && (await opened()) === null);
   ok(`${path}: focus on the first error`, await form.locator('[name="name"]').evaluate((e) => e === document.activeElement));
-  await page.locator('[data-plan="pro"]:visible').click();
+  await page.locator('#narxlar li [data-plan="business"]').click();
   await form.locator('[name="name"]').fill("Sinov");
   await form.locator('[name="clinic"]').fill("Sinov klinika");
   await form.locator('[name="type"]').selectOption("dental");
@@ -165,16 +177,16 @@ const behaviour = async (path) => {
   const chat = new URL(await opened());
   const text = chat.searchParams.get("text");
   ok(`${path}: Telegram opens at the right chat`, chat.origin + chat.pathname === "https://t.me/ITopSolutions", chat.href);
-  ok(`${path}: the message holds everything`, ["Sinov", "+998 90 123 45 67", "Sinov klinika", "Pro"].every((x) => text.includes(x)) && text.split("\n").length === 7, text);
+  ok(`${path}: the message holds everything`, ["Sinov", "+998 90 123 45 67", "Sinov klinika", "Business"].every((x) => text.includes(x)) && text.split("\n").length === 7, text);
   ok(`${path}: the button opens the same message`, (await page.locator('#demo a[target="_blank"]').getAttribute("href")) === chat.href.replaceAll("+", "%20") || new URL(await page.locator('#demo a[target="_blank"]').getAttribute("href")).searchParams.get("text") === text);
   await page.locator('#demo [role="status"] button').last().click();
   ok(`${path}: going back keeps what was typed`, (await form.locator('[name="name"]').inputValue()) === "Sinov" && (await form.locator('[name="type"]').inputValue()) === "dental");
-  const box = await open(path, 360).then(async (p) => { await p.locator('[data-plan="pro"]:visible').click(); const r = await p.locator("#demo").evaluate((e) => e.getBoundingClientRect().right <= innerWidth - 8 && e.scrollWidth <= e.clientWidth); await p.context().close(); return r; });
+  const box = await open(path, 360).then(async (p) => { await p.locator('#narxlar li [data-plan="business"]').click(); const r = await p.locator("#demo").evaluate((e) => e.getBoundingClientRect().right <= innerWidth - 8 && e.scrollWidth <= e.clientWidth); await p.context().close(); return r; });
   ok(`${path}: the form fits a small phone`, box, "");
   await page.context().close();
 
   const m = await open(path, 390);
-  ok(`${path}: phone shows all three prices`, (await m.locator("[data-plan]:visible").count()) === 3);
+  ok(`${path}: phone shows all three prices`, (await m.locator("#narxlar li [data-plan]:visible").count()) === 3);
   await m.evaluate(() => scrollTo(0, 0));
   const burger = m.locator('button[aria-controls="mobile-menu"]');
   await burger.click();

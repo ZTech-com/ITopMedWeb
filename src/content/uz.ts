@@ -2,7 +2,7 @@ export const uz = {
   meta: {
     title: "ITop Med\u00a0— klinika dasturi: qabul, shifokor, kassa va moliya bitta tizimda",
     description:
-      "Klinikalar uchun boshqaruv dasturi va CRM: qabulxona, elektron tibbiy karta, laboratoriya, kassa, ombor va moliya bitta tizimda. Narxi 390\u00a0000\u00a0so‘mdan. Demo so‘rang.",
+      "Klinikalar uchun boshqaruv dasturi va CRM: qabulxona, elektron tibbiy karta, laboratoriya, kassa, ombor va moliya bitta tizimda. Oyiga 199\u00a0000\u00a0so‘mdan. Demo so‘rang.",
     keywords: ["klinika dasturi", "klinika uchun CRM", "tibbiyot dasturi", "elektron tibbiy karta", "klinika boshqaruv tizimi"],
     ogAlt: "ITop Med\u00a0— klinikalar uchun boshqaruv tizimi",
   },
@@ -32,10 +32,10 @@ export const uz = {
       "Klinikangizning barcha jarayonlari\u00a0—",
       "bitta tizimda."
     ],
-    text: "Qabulxona, shifokorlar, laboratoriya, kassa va moliya. Klinikangiz ishini bitta dasturda boshqaring.",
+    text: "Navbat tartibli, bemor kartasi qo‘l ostida, kassa hisobi aniq. Tushum va qarzdorlarni telefoningizdan ko‘rasiz.",
     telegram: "Telegram orqali bog‘lanish",
     prices: "Narxlarni ko‘rish",
-    note: "Telefon, planshet va kompyuterda ishlaydi.",
+    note: "Oyiga 199\u00a0000\u00a0so‘mdan. Telefon, planshet va kompyuterda ishlaydi.",
     alt: "ITop Med’da klinika egasining bosh sahifasi: bugungi qabullar, oylik tushum, xarajat, foyda va qarzdorlik",
     altPhone: "Telefonda: kunlar bo‘yicha tushum, naqd va karta",
     chips: {
@@ -46,7 +46,7 @@ export const uz = {
   },
   problems: {
     title: "Klinikada har kuni takrorlanadigan oltita holat",
-    text: "Ularning har biri mayda ko‘rinadi. Birgalikda esa xodimlar vaqtini va rahbar xotirjamligini oladi.",
+    text: "Ularning har biri mayda ko‘rinadi. Lekin hech narsa o‘zgarmasa, har kuni vaqt va pul yo‘qotiladi.",
     now: "Hozir",
     withUs: "ITop Med bilan",
     items: [
@@ -262,7 +262,7 @@ export const uz = {
     },
     portal: {
       name: "Bemor portali",
-      text: "Bemor qabullari, natijalari va hisoblarini telefonidan ko‘radi, onlayn yoziladi. Eslatmalar Telegram orqali boradi."
+      text: "Bemor qabullari, natijalari va hisoblarini telefonidan ko‘radi, onlayn yoziladi. Telegram bot ulansa, eslatmalar ham boradi."
     },
     control: {
       name: "Rahbar nazorati",
@@ -518,26 +518,47 @@ export const uz = {
   start: {
     title: "ITop Med bilan ishlashni boshlash\u00a0— oddiy.",
     steps: [
-      { name: "Demo so‘rang", text: "Klinikangiz haqida qisqacha ma’lumot qoldiring. Siz bilan bog‘lanib, dastur imkoniyatlarini namoyish qilamiz." },
-      { name: "Klinikangiz sozlanadi", text: "Klinikangiz yo‘nalishi va ehtiyojlariga mos sozlamalar tayyorlanadi." },
-      { name: "Xodimlaringiz ishlashni boshlaydi", text: "Har bir xodim o‘z login va huquqlari bilan tizimga kiradi." },
+      { name: "Demo so‘rang", text: "Klinikangiz haqida qisqacha yozing. Siz bilan bog‘lanib, dasturni taxminan 15 daqiqada ko‘rsatamiz." },
+      { name: "Klinikangiz sozlanadi", text: "Dasturni o‘rnatamiz, yo‘nalishingizga moslaymiz va ma’lumotlaringizni ko‘chiramiz." },
+      { name: "Xodimlaringiz ishlashni boshlaydi", text: "Xodimlarni o‘qitamiz. Har biri o‘z logini va huquqlari bilan kiradi." },
     ],
   },
   pricing: {
     title: "Uchta tarif. Narxi ochiq.",
-    text: "Klinikangiz hajmiga mosini tanlang. Ikkilansangiz, demoda birga aniqlaymiz.",
+    text: "Klinikangizga kerakli bo‘limlarga qarab tanlang. Ikkilansangiz, pastda belgilab ko‘ring.",
     currency: "so‘m",
     perMonth: "so‘m / oy",
     perDay: "Kuniga taxminan {sum}\u00a0so‘m",
-    popular: "Tavsiya qilamiz",
-    setup: "Sozlash",
-    limit: "Hajmi",
+    popular: "Ko‘p tavsiya qilinadi",
+    year: "12 oylik shartnoma, jami",
+    lead: "Tarifda:",
     plans: [
-      { id: "start", name: "Start", price: 390000, audience: "Kichik xususiy kabinet va klinikalar uchun.", limit: "1–3 shifokor", setup: "590\u00a0000\u00a0so‘m", lead: "Tarifda:", items: ["Bemor elektron kartasi", "Navbatga yozish va oddiy kassa", "5 tagacha foydalanuvchi"] },
-      { id: "pro", name: "Pro", price: 590000, audience: "Laboratoriya va moliyaviy nazorat bilan.", limit: "15 tagacha shifokor profili", setup: "0 so‘m (3 oy to‘lansa)", lead: "Tarifda:", items: ["Laboratoriya tahlillari va chop etish", "Telegram eslatmalari", "Shifokor foizini hisoblash"] },
-      { id: "premium", name: "Premium", price: 1290000, audience: "Katta klinikalar uchun.", limit: "Cheksiz shifokor va filial", setup: "0 so‘m (6 oy to‘lansa)", lead: "Tarifda:", items: ["Telegram bot orqali navbat va natija", "Ombor va dori-darmon nazorati", "IP-telefoniya integratsiyasi*"] },
+      { id: "start", name: "Start", price: 199000, audience: "Qabul va kassani tartibga solish uchun.", items: ["Registratsiya va kassa", "Bemorlar bazasi", "Elektron navbat", "Shifokor qabuli", "Asosiy hisobotlar"] },
+      { id: "business", name: "Business", price: 249000, audience: "Laboratoriyasi bor va moliyani aniq bilmoqchi bo‘lganlar uchun.", items: ["Start tarifidagi barcha imkoniyatlar", "Laboratoriya va tekshiruvlar", "Shifokor hisob-kitoblari", "Reagentlar hisobi", "Moliyaviy hisobotlar"] },
+      { id: "premium", name: "Premium", price: 299000, audience: "Statsionari bor va to‘liq nazorat kerak bo‘lgan klinikalar uchun.", items: ["Business tarifidagi barcha imkoniyatlar", "Statsionar bo‘limi", "Operatsiya bo‘limi*", "Rahbar mobil ilovasi", "Kengaytirilgan hisobotlar", "Barcha asosiy modullar"] },
     ],
-    note: "* IP-telefoniyani ulash shartlari demo vaqtida aniqlashtiriladi.",
+    note: "* Operatsiya bo‘limining ish tartibi demo vaqtida klinikangizga qarab aniqlashtiriladi.",
+    chooser: {
+      title: "Sizga qaysi tarif mos?",
+      text: "Klinikangizga keraklisini belgilang.",
+      base: "Qabul, navbat, bemorlar bazasi va kassa har bir tarifda bor.",
+      needs: { lab: "Laboratoriya va reagentlar", money: "Shifokorlar hisob-kitobi va moliya", ward: "Statsionar yoki operatsiya", app: "Rahbar uchun mobil ilova", bot: "Telegram bot" },
+      result: "Sizga mos tarif",
+      monthly: "Har oy",
+      once: "Bir martalik",
+      cta: "Shu tanlov bilan demo so‘rash",
+    },
+    setup: {
+      title: "Dastlabki sozlash xizmati",
+      text: "Bir marta to‘lanadi. Klinikangiz tayyor dastur bilan ish boshlaydi.",
+      items: ["Dasturni o‘rnatish va sozlash", "Ma’lumotlarni ko‘chirish", "Xodimlarni o‘qitish"],
+    },
+    extras: {
+      title: "Qo‘shimcha xizmatlar",
+      bot: { name: "Telegram bot", text: "Eslatmalar bemorning Telegram’iga boradi." },
+      app: { name: "Rahbar ilovasi", text: "Premium tarifida bor, alohida to‘lanmaydi." },
+    },
+    promises: ["Bulutli texnologiya", "Xavfsizlik kafolati", "Doimiy texnik yordam", "5 yil bepul onlayn servis", "Har doim siz bilanmiz"],
   },
   faq: {
     title: "Ko‘p so‘raladigan savollar",
@@ -545,15 +566,18 @@ export const uz = {
       { q: "Internet uzilib qolsa nima bo‘ladi?", a: "Ayrim ekranlar ochilaveradi. Yuborilgan formalar qurilmada shifrlangan holda saqlanib, internet tiklanganda yuboriladi. Ammo barcha funksiyalar internetsiz ishlamaydi." },
       { q: "Qanday qurilma kerak?", a: "Telefon, planshet yoki kompyuter. Dastur brauzer orqali ochiladi." },
       { q: "Bemorlarning ma’lumotlarini kim ko‘radi?", a: "Har bir klinika ma’lumotlari alohida saqlanadi. Xodimlar o‘z huquqlari doirasida ishlaydi. ITop Med xodimlari bemorlarning tibbiy yozuvlarini ko‘rmaydi." },
-      { q: "Xodimlarni o‘rgatasizmi?", a: "Ishga tushirish va xodimlarni dastur bilan tanishtirish tartibini demo vaqtida klinikangiz misolida tushuntirib beramiz." },
-      { q: "Mavjud bemorlar ro‘yxatini ko‘chirsa bo‘ladimi?", a: "Bu ma’lumotlaringiz qayerda va qaysi formatda saqlanayotganiga bog‘liq. Imkoniyat va shartlarni ko‘rib chiqib, aniq javob beramiz." },
+      { q: "Xodimlarim kompyuterni yaxshi bilmaydi. O‘rgana oladimi?", a: "Xodimlarni o‘qitish dastlabki sozlash xizmatiga kiradi. Dastur o‘zbek tilida, har bir xodim faqat o‘ziga kerakli ekranlarni ko‘radi." },
+      { q: "Mavjud bemorlar ro‘yxatini ko‘chirsa bo‘ladimi?", a: "Ha, ma’lumotlarni ko‘chirish dastlabki sozlash xizmatiga kiradi. Nimalarni ko‘chirish mumkinligi ular qayerda va qaysi formatda saqlanayotganiga bog‘liq, buni oldindan ko‘rib chiqib aytamiz." },
+      { q: "Daftar va Excel bilan ham ishlayapmiz. Dastur nega kerak?", a: "Daftar band vaqtga ikkinchi bemor yozilganini aytmaydi, Excel esa kassada hozir qancha pul bo‘lishi kerakligini o‘zi ko‘rsatmaydi. ITop Med’da bular ish davomida ko‘rinadi va ma’lumot bir marta kiritiladi." },
       { q: "Qaysi klinikalar uchun mos?", a: "Xususiy kabinet, laboratoriya, diagnostika markazi, stomatologiya va ko‘p tarmoqli klinikalar uchun." },
-      { q: "Narx qanday belgilanadi?", a: "Uchta tarif bor: Start\u00a0— oyiga 390\u00a0000\u00a0so‘m, Pro\u00a0— 590\u00a0000\u00a0so‘m, Premium\u00a0— 1\u00a0290\u00a0000\u00a0so‘m. Klinikangizga mosini tanlash uchun demo so‘rang." },
+      { q: "Jami qancha to‘layman?", a: "Oylik to‘lov: Start\u00a0— 199\u00a0000\u00a0so‘m, Business\u00a0— 249\u00a0000\u00a0so‘m, Premium\u00a0— 299\u00a0000\u00a0so‘m. Shartnoma 12 oyga tuziladi. Dastlabki sozlash bir marta to‘lanadi: 300\u00a0$. Telegram bot va rahbar ilovasi qo‘shimcha xizmat, har biri 3\u00a0000\u00a0000\u00a0so‘m. Rahbar ilovasi Premium tarifida bor." },
+      { q: "Bu klinikam uchun qimmat emasmi?", a: "Start kuniga taxminan 6\u00a0700\u00a0so‘mga tushadi. Uni klinikangizda bir oyda undirilmay qolgan qarzlar va kassadagi farq bilan solishtirib ko‘ring. Foydasi ko‘rinmasa, demoda buni ochiq aytamiz." },
+      { q: "Avval o‘ylab ko‘rsam bo‘ladimi?", a: "Albatta. Demo sizni hech narsaga majburlamaydi. Uni kassir yoki shifokoringiz bilan birga ko‘ring, savollaringizni bering va keyin qaror qiling." },
     ],
   },
   final: {
     title: "Klinikangizdagi jarayonlarni bir joyda boshqarishni boshlang.",
-    text: "ITop Med imkoniyatlarini klinikangiz misolida ko‘ring. Sizning ish jarayoningizga qanday mos kelishini demo orqali bilib oling.",
+    text: "ITop Med imkoniyatlarini klinikangiz misolida ko‘ring. Demo taxminan 15 daqiqa davom etadi, qaror esa o‘zingizda qoladi.",
     telegram: "Telegram orqali yozish"
   },
   form: {
@@ -575,7 +599,7 @@ export const uz = {
     copy: "Matnni nusxalash",
     copied: "Nusxalandi",
     again: "Formaga qaytish",
-    message: { hello: "Assalomu alaykum! ITop Med demosini ko‘rmoqchiman.", name: "Ism", phone: "Telefon", clinic: "Klinika", type: "Turi", plan: "Tarif" },
+    message: { hello: "Assalomu alaykum! ITop Med demosini ko‘rmoqchiman.", name: "Ism", phone: "Telefon", clinic: "Klinika", type: "Turi", plan: "Tarif", extra: "Qo‘shimcha xizmat" },
     errors: {
       name: "Ismingizni yozing.",
       phone: "Raqamni to‘liq yozing: +998 va 9 ta raqam.",
@@ -597,7 +621,7 @@ export const uz = {
     description: "ITop Med sayti qanday ma’lumot to‘playdi va undan qanday foydalanadi.",
     back: "Bosh sahifaga qaytish",
     sections: [
-      { h: "Qanday ma’lumot olamiz", p: "Demo so‘rash formasida siz yozgan ism, telefon raqami, klinika nomi, klinika turi va tanlangan tarif. Bemorlar haqidagi ma’lumotni bu saytda so‘ramaymiz, uni formaga yozmang." },
+      { h: "Qanday ma’lumot olamiz", p: "Demo so‘rash formasida siz yozgan ism, telefon raqami, klinika nomi, klinika turi, tanlangan tarif va qo‘shimcha xizmat. Bemorlar haqidagi ma’lumotni bu saytda so‘ramaymiz, uni formaga yozmang." },
       { h: "Nima uchun ishlatamiz", p: "Faqat siz bilan bog‘lanish, demo o‘tkazish va mos tarifni tavsiya qilish uchun." },
       { h: "Qayerga yuboriladi", p: "Forma ma’lumotni saytga yubormaydi va saqlamaydi. U Telegram’da tayyor xabarni ochadi, xabarni @ITopSolutions manziliga o‘zingiz yuborasiz." },
       { h: "Cookie va kuzatuv", p: "Sayt reklama yoki kuzatuv cookie-fayllaridan foydalanmaydi." },

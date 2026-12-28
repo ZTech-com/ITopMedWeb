@@ -1,7 +1,7 @@
 /** Demo request: the rules of the form. */
 export const CLINIC_TYPES = ["office", "dental", "lab", "diagnostic", "multi", "inpatient", "other"] as const;
 export type ClinicType = (typeof CLINIC_TYPES)[number];
-export const PLAN_IDS = ["start", "pro", "premium"] as const;
+export const PLAN_IDS = ["start", "business", "premium"] as const;
 export type PlanId = (typeof PLAN_IDS)[number];
 
 export type LeadField = "name" | "phone" | "clinic" | "type";
