@@ -1,4 +1,5 @@
 import { dictionaries, homePath, type Locale } from "@/content";
+import { OPEN_PLAN } from "@/lib/lead";
 import { site } from "@/lib/site";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -29,7 +30,7 @@ export function Landing({ locale }: { locale: Locale }) {
         description: t.meta.description,
         url: site.url + homePath[locale],
         inLanguage: ["uz", "ru", "en"],
-        offers: t.pricing.plans.map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "UZS" })),
+        offers: t.pricing.plans.filter((p) => p.id === OPEN_PLAN).map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "UZS" })),
       },
       { "@type": "FAQPage", mainEntity: t.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) },
     ],

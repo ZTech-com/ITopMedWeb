@@ -127,18 +127,16 @@ const behaviour = async (path) => {
     ok(`${path}: step ${i + 1} opens`, (await page.locator("#yol .role-text:not(.invisible)").count()) === 1 && (await page.locator('#yol [aria-current="step"]').textContent()).startsWith(String(i + 1)));
   }
   const days = await page.locator("#narxlar").innerText();
-  ok(`${path}: price per day`, ["6 400", "9 700", "13 000", "3 400"].every((x) => days.replace(/\u00a0/g, " ").includes(x)));
+  ok(`${path}: prices of all plans and the price per day`, ["9 700", "190 000", "290 000", "390 000"].every((x) => days.replace(/\u00a0/g, " ").includes(x)));
   const pick = page.locator("#tanlov");
   const picked = async () => (await pick.locator("output").innerText()).replace(/\u00a0/g, " ");
-  ok(`${path}: nothing marked means Start`, (await picked()).includes("190 000"));
+  ok(`${path}: nothing marked is the plan and the setup`, /290 000[\s\S]*300 \$$/.test((await picked()).trim()), await picked());
   await pick.getByRole("checkbox").nth(0).check();
-  ok(`${path}: a laboratory means Universal`, (await picked()).includes("290 000"));
-  await pick.getByRole("checkbox").nth(4).check();
-  ok(`${path}: the bot is added once`, /290 000[\s\S]*300 \$ \+ 3 000 000/.test(await picked()), await picked());
+  ok(`${path}: one extra is added`, (await picked()).includes("300 $ + 3 000 000"), await picked());
   await pick.locator("[data-plan]").click();
   ok(`${path}: the choice reaches the form`, /Universal \+ Telegram/.test(await page.locator("#demo").innerText()));
-  await pick.getByRole("checkbox").nth(3).check();
-  ok(`${path}: the director's app means Premium`, (await picked()).includes("390 000"));
+  await pick.getByRole("checkbox").nth(1).check();
+  ok(`${path}: two extras are added`, (await picked()).includes("300 $ + 6 000 000"), await picked());
   const stock = page.getByRole("switch").last();
   await stock.click();
   ok(`${path}: a module can be switched on`, (await stock.getAttribute("aria-checked")) === "true");
@@ -186,7 +184,7 @@ const behaviour = async (path) => {
   await page.context().close();
 
   const m = await open(path, 390);
-  ok(`${path}: phone shows all three prices`, (await m.locator("#narxlar li [data-plan]:visible").count()) === 3);
+  ok(`${path}: only the open plan has a button`, (await m.locator("#narxlar li [data-plan]").count()) === 1 && (await m.locator('#narxlar li [data-plan="universal"]').isVisible()));
   await m.evaluate(() => scrollTo(0, 0));
   const burger = m.locator('button[aria-controls="mobile-menu"]');
   await burger.click();

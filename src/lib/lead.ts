@@ -3,6 +3,8 @@ export const CLINIC_TYPES = ["office", "dental", "lab", "diagnostic", "multi", "
 export type ClinicType = (typeof CLINIC_TYPES)[number];
 export const PLAN_IDS = ["start", "universal", "premium"] as const;
 export type PlanId = (typeof PLAN_IDS)[number];
+/** The only plan on sale now. The others are shown dimmed, without a button. */
+export const OPEN_PLAN: PlanId = "universal";
 
 export type LeadField = "name" | "phone" | "clinic" | "type";
 export interface Lead {
