@@ -123,7 +123,6 @@ export const uz = {
       visit: "Kardiolog ko‘rigi",
       time: "16:40",
       number: "2",
-      numberLabel: "Navbat raqami",
       enter: "Taxminiy kirish vaqti",
       diagnosisLabel: "Tashxis",
       diagnosis: "I10 Arterial gipertenziya",
@@ -282,7 +281,6 @@ export const uz = {
         "Omborchi"
       ]
     },
-    extraTitle: "Yo‘nalishingizga qarab qo‘shiladi",
     extras: [
       {
         name: "Tish formulasi",
@@ -412,7 +410,7 @@ export const uz = {
     offline: {
       name: "Internet uzilganda",
       text: "Ayrim ekranlar ochilaveradi, yuborilgan formalar esa yo‘qolmaydi.",
-      note: "Barcha funksiyalar internetsiz ishlamaydi.",
+      note: "Internetsiz hamma funksiya ham ishlayvermaydi.",
       steps: [
         "Aloqa uzildi",
         "Forma qurilmada shifrlangan holda saqlanadi",
@@ -531,7 +529,6 @@ export const uz = {
     perDay: "Kuniga taxminan {sum}\u00a0so‘m",
     popular: "Eng maqbul tanlov",
     year: "12 oylik shartnoma, jami",
-    lead: "Tarifda:",
     choose: "Universal’ni tanlash",
     closed: "Hozircha mavjud emas",
     plans: [
@@ -563,13 +560,13 @@ export const uz = {
   faq: {
     title: "Ko‘p so‘raladigan savollar",
     items: [
-      { q: "Internet uzilib qolsa nima bo‘ladi?", a: "Ayrim ekranlar ochilaveradi. Yuborilgan formalar qurilmada shifrlangan holda saqlanib, internet tiklanganda yuboriladi. Ammo barcha funksiyalar internetsiz ishlamaydi." },
-      { q: "Qanday qurilma kerak?", a: "Telefon, planshet yoki kompyuter. Dastur brauzer orqali ochiladi." },
+      { q: "Internet uzilib qolsa nima bo‘ladi?", a: "Ayrim ekranlar ochilaveradi. Yuborilgan formalar qurilmada shifrlangan holda saqlanib, internet tiklanganda yuboriladi. Ammo internetsiz hamma funksiya ham ishlayvermaydi." },
+      { q: "Qanday qurilma kerak?", a: "Telefon, planshet yoki kompyuter. Dastur brauzer orqali ochiladi. Chek printeri dastlabki sozlash bilan birga beriladi. U chiqaradigan chek to‘lovni tasdiqlaydi, lekin fiskal chek emas." },
       { q: "Bemorlarning ma’lumotlarini kim ko‘radi?", a: "Har bir klinika ma’lumotlari alohida saqlanadi. Xodimlar o‘z huquqlari doirasida ishlaydi. ITop Med xodimlari bemorlarning tibbiy yozuvlarini ko‘rmaydi." },
       { q: "Xodimlarim kompyuterni yaxshi bilmaydi. O‘rgana oladimi?", a: "Xodimlarni o‘qitish dastlabki sozlash xizmatiga kiradi. Dastur o‘zbek tilida, har bir xodim faqat o‘ziga kerakli ekranlarni ko‘radi." },
       { q: "Mavjud bemorlar ro‘yxatini ko‘chirsa bo‘ladimi?", a: "Ha, ma’lumotlarni ko‘chirish dastlabki sozlash xizmatiga kiradi. Nimalarni ko‘chirish mumkinligi ular qayerda va qaysi formatda saqlanayotganiga bog‘liq, buni oldindan ko‘rib chiqib aytamiz." },
       { q: "Daftar va Excel bilan ham ishlayapmiz. Dastur nega kerak?", a: "Daftar band vaqtga ikkinchi bemor yozilganini aytmaydi, Excel esa kassada hozir qancha pul bo‘lishi kerakligini o‘zi ko‘rsatmaydi. ITop Med’da bular ish davomida ko‘rinadi va ma’lumot bir marta kiritiladi." },
-      { q: "Qaysi klinikalar uchun mos?", a: "Xususiy kabinet, laboratoriya, diagnostika markazi, stomatologiya va ko‘p tarmoqli klinikalar uchun." },
+      { q: "Qaysi klinikalar uchun mos?", a: "Xususiy kabinet, laboratoriya, diagnostika markazi, stomatologiya, statsionar va ko‘p tarmoqli klinikalar uchun." },
       { q: "Jami qancha to‘layman?", a: "Universal tarifi oyiga 290\u00a0000\u00a0so‘m, shartnoma 12 oyga tuziladi. Dastlabki sozlash bir marta to‘lanadi: 300\u00a0$, bunga 1 ta chek printeri ham kiradi. Telegram bot va rahbar ilovasi ixtiyoriy, har biri 3\u00a0000\u00a0000\u00a0so‘m. Start va Premium tariflari hozircha mavjud emas." },
       { q: "Bu klinikam uchun qimmat emasmi?", a: "Universal kuniga taxminan 9\u00a0700\u00a0so‘mga tushadi. Uni klinikangizda bir oyda undirilmay qolgan qarzlar va kassadagi farq bilan solishtirib ko‘ring. Foydasi ko‘rinmasa, demoda buni ochiq aytamiz." },
       { q: "Avval o‘ylab ko‘rsam bo‘ladimi?", a: "Albatta. Demo sizni hech narsaga majburlamaydi. Uni kassir yoki shifokoringiz bilan birga ko‘ring, savollaringizni bering va keyin qaror qiling." },
