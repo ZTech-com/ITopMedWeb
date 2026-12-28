@@ -16,11 +16,11 @@ export function PlanChooser({ t }: { t: Dict["pricing"] }) {
   const chosen = EXTRAS.filter((x) => picked.includes(x));
 
   return (
-    <div id="tanlov" className="flex h-full flex-col rounded-panel bg-white p-6 shadow-paper sm:p-8">
+    <div id="tanlov" className="flex h-full flex-col rounded-panel bg-white p-6 shadow-paper sm:p-7">
       <fieldset>
         <legend className="text-title">{c.title}</legend>
-        <p className="mt-2 text-muted">{c.text}</p>
-        <div className="mt-5 grid gap-2.5">
+        <p className="mt-1.5 text-sm text-muted">{c.text}</p>
+        <div className="mt-4 grid gap-2.5">
           {EXTRAS.map((n) => (
             <label
               key={n}
@@ -39,16 +39,15 @@ export function PlanChooser({ t }: { t: Dict["pricing"] }) {
                 {t.extras[n].name}
                 <span className="block text-sm font-normal text-muted">{t.extras[n].text}</span>
               </span>
-              <span className="text-sm whitespace-nowrap">
+              <span className="text-sm whitespace-nowrap max-sm:w-full max-sm:pl-8">
                 +{money(EXTRA_UZS)}&nbsp;{t.currency}
               </span>
             </label>
           ))}
         </div>
-        <p className="mt-4 text-sm text-muted">{c.base}</p>
       </fieldset>
-      <div className="mt-auto pt-6">
-        <output className="block rounded-control bg-sky p-5">
+      <div className="mt-auto pt-4">
+        <output className="block rounded-control bg-sky p-4">
           <span className="block text-sm text-muted">{c.result}</span>
           <strong className="block text-title">{[plan.name, ...chosen.map((x) => t.extras[x].name)].join(" + ")}</strong>
           <span className="mt-3 flex flex-wrap justify-between gap-x-4 text-sm">
